@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Interactive Learning | BhashaBridge</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="translator-page">
+
+    <nav class="navbar">
+        <a href="/" class="logo">
+            <span class="logo-icon">അ</span>
+            <span>Bhasha<span class="logo-highlight">Bridge</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/translator">Translator</a>
+            <a href="/learning-assistant">AI Learning</a>
+            <a href="/practice" class="active">Practice</a>
+            <a href="/progress">Progress</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+
+        <a href="/" class="nav-button">Back to Home ↗</a>
+    </nav>
+
+
+    <main class="practice-container">
+
+        <section class="practice-heading">
+            <span class="section-tag">LEARN • PRACTISE • IMPROVE</span>
+
+            <h1>Make Learning <span>Interactive.</span></h1>
+
+            <p>
+                Improve your vocabulary, test your knowledge
+                and learn something new every day.
+            </p>
+        </section>
+
+
+        <!-- FLASHCARDS -->
+
+        <section class="practice-section">
+
+            <div class="practice-section-heading">
+                <div>
+                    <span class="section-tag">ACTIVITY 01</span>
+                    <h2>Vocabulary Flashcards</h2>
+                    <p>Flip a card to discover the meaning of a word.</p>
+                </div>
+                <span class="practice-heading-icon">📚</span>
+            </div>
+
+
+            <div class="flashcard" id="flashcard">
+
+                <span id="flashcardLabel">ENGLISH WORD</span>
+
+                <h2 id="flashcardWord">Education</h2>
+
+                <p id="flashcardMeaning">
+                    Click the button below to reveal the meaning.
+                </p>
+
+                <span id="flashcardHint">
+                    English → Telugu
+                </span>
+
+            </div>
+
+
+            <div class="flashcard-controls">
+
+                <button id="previousCard" type="button">
+                    ← Previous
+                </button>
+
+                <button id="flipCard" type="button">
+                    Flip Card
+                </button>
+
+                <button id="nextCard" type="button">
+                    Next →
+                </button>
+
+            </div>
+
+            <p class="flashcard-counter" id="flashcardCounter">
+                Card 1 of 5
+            </p>
+
+        </section>
+
+
+        <!-- QUIZ -->
+
+        <section class="practice-section">
+
+            <div class="practice-section-heading">
+                <div>
+                    <span class="section-tag">ACTIVITY 02</span>
+                    <h2>Knowledge Quiz</h2>
+                    <p>Answer all five questions and check your score.</p>
+                </div>
+                <span class="practice-heading-icon">🧠</span>
+            </div>
+
+
+            <div class="quiz-card">
+
+                <div class="quiz-top">
+
+                    <span id="questionNumber">
+                        Question 1 of 5
+                    </span>
+
+                    <span id="quizScore">
+                        Score: 0
+                    </span>
+
+                </div>
+
+
+                <div class="quiz-progress">
+                    <div id="quizProgressBar"></div>
+                </div>
+
+
+                <h3 id="quizQuestion">
+                    What is the main source of energy for Earth?
+                </h3>
+
+
+                <div id="quizOptions" class="quiz-options">
+
+                    <button class="quiz-option" type="button">
+                        Moon
+                    </button>
+
+                    <button class="quiz-option" type="button">
+                        Sun
+                    </button>
+
+                    <button class="quiz-option" type="button">
+                        Stars
+                    </button>
+
+                    <button class="quiz-option" type="button">
+                        Wind
+                    </button>
+
+                </div>
+
+
+                <p id="quizFeedback" aria-live="polite">
+                    Select an answer to continue.
+                </p>
+
+
+                <button id="nextQuestion"
+                        class="translate-button"
+                        type="button"
+                        disabled>
+                    Next Question →
+                </button>
+
+
+                <div id="quizResult" class="quiz-result" hidden>
+
+                    <h3>Quiz Completed! 🎉</h3>
+
+                    <p id="finalScore"></p>
+
+                    <p id="finalMessage"></p>
+
+                    <button id="restartQuiz"
+                            class="translate-button"
+                            type="button">
+                        Try Again
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WORD PRACTICE -->
+
+        <section class="practice-section">
+
+            <div class="practice-section-heading">
+                <div>
+                    <span class="section-tag">ACTIVITY 03</span>
+                    <h2>Word Practice</h2>
+                    <p>Choose the correct English meaning of the Telugu word.</p>
+                </div>
+                <span class="practice-heading-icon">🌱</span>
+            </div>
+
+
+            <div class="word-practice-card">
+
+                <p class="word-practice-label">
+                    What does this Telugu word mean?
+                </p>
+
+                <h2 id="practiceWord">నీరు</h2>
+
+                <div id="wordOptions" class="quiz-options">
+
+                    <button class="quiz-option" type="button">Water</button>
+                    <button class="quiz-option" type="button">Food</button>
+                    <button class="quiz-option" type="button">Book</button>
+                    <button class="quiz-option" type="button">House</button>
+
+                </div>
+
+                <p id="wordFeedback" aria-live="polite">
+                    Select the correct meaning.
+                </p>
+
+                <button id="nextWord"
+                        class="translate-button"
+                        type="button"
+                        disabled>
+                    Next Word →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <section class="practice-tip">
+            <span>💡</span>
+            <div>
+                <h3>Small steps create big progress!</h3>
+                <p>
+                    Practise a few words and questions every day
+                    to improve your language and learning skills.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+
+    <footer class="footer">
+
+        <a href="/" class="logo footer-logo">
+            <span class="logo-icon">അ</span>
+            <span>Bhasha<span class="logo-highlight">Bridge</span></span>
+        </a>
+
+        <p>Breaking language barriers through education.</p>
+
+        <p class="copyright">
+            © 2026 BhashaBridge. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='database.js') }}"></script>
+
+</body>
+</html>

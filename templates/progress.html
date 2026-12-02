@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Progress | BhashaBridge</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">BhashaBridge</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/translator">Translator</a>
+            <a href="/learning-assistant">AI Learning</a>
+            <a href="/practice">Practice</a>
+            <a href="/progress">Progress</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+    </nav>
+
+    <main class="progress-page">
+        <section class="progress-heading">
+            <p class="progress-tag">YOUR LEARNING JOURNEY</p>
+            <h1>Learning Progress</h1>
+            <p>Review your quiz results and vocabulary practice activity.</p>
+        </section>
+
+        <section class="progress-stats">
+            <div class="progress-stat-card">
+                <h3>Quiz Attempts</h3>
+                <p>{{ progress.quiz_count }}</p>
+            </div>
+
+            <div class="progress-stat-card">
+                <h3>Average Quiz Score</h3>
+                <p>{{ progress.average_score }}%</p>
+            </div>
+
+            <div class="progress-stat-card">
+                <h3>Best Quiz Score</h3>
+                <p>{{ progress.best_score }}%</p>
+            </div>
+
+            <div class="progress-stat-card">
+                <h3>Word Accuracy</h3>
+                <p>{{ progress.word_accuracy }}%</p>
+            </div>
+        </section>
+
+        <section class="progress-section">
+            <h2>Recent Quiz Attempts</h2>
+
+            {% if progress.recent_quizzes %}
+                <div class="progress-table-wrapper">
+                    <table class="progress-table">
+                        <thead>
+                            <tr>
+                                <th>Attempt</th>
+                                <th>Score</th>
+                                <th>Date and Time</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for quiz in progress.recent_quizzes %}
+                            <tr>
+                                <td>{{ loop.index }}</td>
+                                <td>{{ quiz.score }} / {{ quiz.total_questions }}</td>
+                                <td>{{ quiz.attempted_at }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="progress-empty">
+                    No quiz attempts saved yet. Complete a quiz in the Practice section!
+                </p>
+            {% endif %}
+        </section>
+
+        <section class="progress-section">
+            <h2>Recent Vocabulary Practice</h2>
+
+            {% if progress.recent_words %}
+                <div class="progress-table-wrapper">
+                    <table class="progress-table">
+                        <thead>
+                            <tr>
+                                <th>Telugu Word</th>
+                                <th>Your Answer</th>
+                                <th>Correct Answer</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for word in progress.recent_words %}
+                            <tr>
+                                <td>{{ word.telugu_word }}</td>
+                                <td>{{ word.selected_answer }}</td>
+                                <td>{{ word.correct_answer }}</td>
+                                <td>
+                                    {% if word.is_correct %}
+                                        <span class="progress-correct">Correct</span>
+                                    {% else %}
+                                        <span class="progress-incorrect">Incorrect</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="progress-empty">
+                    No vocabulary attempts saved yet. Try Telugu Word Practice!
+                </p>
+            {% endif %}
+        </section>
+
+        <a href="/practice" class="progress-back-link">
+            Continue Learning →
+        </a>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BhashaBridge | Learn Without Language Barriers</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">అ</span>
+            <span>Bhasha<span class="logo-highlight">Bridge</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it Works</a>
+            <a href="#about">About</a>
+            <a href="/translator">Translator</a>
+            <a href="/practice">Practice</a>
+            <a href="/progress">Progress</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+
+        <a href="/translator" class="nav-button">
+            Start Learning ↗
+        </a>
+        <a href="/learning-assistant" class="feature-link">
+    Try AI Learning →
+</a>    
+         <a href="/practice" class="feature-link">
+    Start Practising →
+</a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation">
+            ☰
+        </button>
+
+    </nav>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <div class="welcome-tag">
+                ✨ Learning without language barriers
+            </div>
+
+            <h1>
+                Your Language.<br>
+                Your Learning.<br>
+                <span>Your Future.</span>
+            </h1>
+
+            <p class="hero-description">
+                Discover a better way to learn. Understand difficult
+                topics, translate languages and explore education
+                in the language you feel most comfortable with.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="/translator" class="primary-button">
+                    Explore Learning →
+                </a>
+
+                <a href="#how-it-works" class="secondary-button">
+                    Discover More
+                </a>
+
+            </div>
+
+            <div class="hero-note">
+                <span>✓</span> Simple learning
+                <span>✓</span> Multiple languages
+                <span>✓</span> AI-powered assistance
+            </div>
+
+        </div>
+
+
+        <!-- HERO LEARNING CARD -->
+        <div class="hero-visual">
+
+            <div class="floating-label label-top">
+                🌍 Learn in your language
+            </div>
+
+            <div class="learning-card">
+
+                <div class="card-top">
+
+                    <div>
+                        <span class="small-label">
+                            YOUR LEARNING SPACE
+                        </span>
+
+                        <h3>Explore Languages</h3>
+                    </div>
+
+                    <span class="globe-icon">🌐</span>
+
+                </div>
+
+                <p class="card-description">
+                    Choose the language you are comfortable learning in.
+                </p>
+
+                <label for="languageSelect">
+                    Preferred language
+                </label>
+
+                <select id="languageSelect">
+
+                    <option value="Telugu">తెలుగు - Telugu</option>
+                    <option value="English">English</option>
+                    <option value="Hindi">हिन्दी - Hindi</option>
+                    <option value="Tamil">தமிழ் - Tamil</option>
+                    <option value="Kannada">ಕನ್ನಡ - Kannada</option>
+                    <option value="Malayalam">മലയാളം - Malayalam</option>
+
+                </select>
+
+                <div class="language-message" id="languageMessage">
+                    Your learning journey starts here!
+                </div>
+
+                <div class="card-divider"></div>
+
+                <div class="mini-features">
+
+                    <div>
+                        <span>📖</span>
+                        <p>Learn</p>
+                    </div>
+
+                    <div>
+                        <span>🌍</span>
+                        <p>Translate</p>
+                    </div>
+
+                    <div>
+                        <span>🎯</span>
+                        <p>Practice</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="floating-label label-bottom">
+                💡 Learning made simple
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATISTICS SECTION -->
+    <section class="stats-section">
+
+        <div class="stat">
+            <h2>01</h2>
+            <p>Learn at your pace</p>
+        </div>
+
+        <div class="stat">
+            <h2>06+</h2>
+            <p>Language options</p>
+        </div>
+
+        <div class="stat">
+            <h2>AI</h2>
+            <p>Smart learning assistance</p>
+        </div>
+
+        <div class="stat">
+            <h2>24/7</h2>
+            <p>Learning access</p>
+        </div>
+
+    </section>
+
+
+    <!-- FEATURES SECTION -->
+    <section class="features-section" id="features">
+
+        <div class="section-heading">
+
+            <span class="section-tag">WHAT WE OFFER</span>
+
+            <h2>
+                Everything you need to<br>
+                <span>learn better</span>
+            </h2>
+
+            <p>
+                One platform that brings language learning,
+                translation and AI-powered education together.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+            <!-- FEATURE 1 -->
+            <div class="feature-card">
+
+                <div class="feature-icon purple">🌍</div>
+
+                <span class="feature-number">01</span>
+
+                <h3>Language Translator</h3>
+
+                <p>
+                    Translate words, sentences and educational
+                    content between different languages.
+                </p>
+
+                <a href="/translator">Explore feature →</a>
+
+            </div>
+
+
+            <!-- FEATURE 2 -->
+            <div class="feature-card">
+
+                <div class="feature-icon green">🤖</div>
+
+                <span class="feature-number">02</span>
+
+                <h3>AI Lesson Assistant</h3>
+
+                <p>
+                    Understand difficult topics through simple
+                    explanations and examples in your language.
+                </p>
+
+                <a href="#how-it-works">Explore feature →</a>
+
+            </div>
+
+
+            <!-- FEATURE 3 -->
+            <div class="feature-card">
+
+                <div class="feature-icon orange">🎯</div>
+
+                <span class="feature-number">03</span>
+
+                <h3>Interactive Quizzes</h3>
+
+                <p>
+                    Test your knowledge with interesting
+                    questions and practice activities.
+                </p>
+
+                <a href="#how-it-works">Explore feature →</a>
+
+            </div>
+
+
+            <!-- FEATURE 4 -->
+            <div class="feature-card">
+
+                <div class="feature-icon pink">📚</div>
+
+                <span class="feature-number">04</span>
+
+                <h3>Vocabulary Builder</h3>
+
+                <p>
+                    Discover new words, understand their
+                    meanings and improve your vocabulary.
+                </p>
+
+                <a href="#how-it-works">Explore feature →</a>
+
+            </div>
+
+
+            <!-- FEATURE 5 -->
+            <div class="feature-card">
+
+                <div class="feature-icon blue">📊</div>
+
+                <span class="feature-number">05</span>
+
+                <h3>Learning Analytics</h3>
+
+                <p>
+                    View your learning activities, quiz results
+                    and progress in one place.
+                </p>
+
+                <a href="#how-it-works">Explore feature →</a>
+
+            </div>
+
+
+            <!-- FEATURE 6 -->
+            <div class="feature-card">
+
+                <div class="feature-icon yellow">💡</div>
+
+                <span class="feature-number">06</span>
+
+                <h3>Smart Study Support</h3>
+
+                <p>
+                    Get helpful notes, topic summaries and
+                    personalized learning assistance.
+                </p>
+
+                <a href="#how-it-works">Explore feature →</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS SECTION -->
+    <section class="how-section" id="how-it-works">
+
+        <div class="section-heading">
+
+            <span class="section-tag">SIMPLE LEARNING</span>
+
+            <h2>
+                Three steps to a
+                <span>better learning experience</span>
+            </h2>
+
+            <p>
+                Getting started with BhashaBridge is simple.
+            </p>
+
+        </div>
+
+
+        <div class="steps-grid">
+
+            <div class="step-card">
+
+                <span class="step-number">01</span>
+
+                <div class="step-icon">🌐</div>
+
+                <h3>Choose your language</h3>
+
+                <p>
+                    Select the language you understand best.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <span class="step-number">02</span>
+
+                <div class="step-icon">📖</div>
+
+                <h3>Explore and learn</h3>
+
+                <p>
+                    Translate content and understand lessons with AI.
+                </p>
+
+            </div>
+
+
+            <div class="step-card">
+
+                <span class="step-number">03</span>
+
+                <div class="step-icon">🏆</div>
+
+                <h3>Practice and improve</h3>
+
+                <p>
+                    Take quizzes and follow your learning progress.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-tag">OUR PURPOSE</span>
+
+            <h2>
+                Education should speak
+                <span>your language.</span>
+            </h2>
+
+            <p>
+                Language should never become a barrier to education.
+                BhashaBridge aims to make learning more accessible
+                by bringing together artificial intelligence,
+                mother-tongue education and interactive activities.
+            </p>
+
+            <a href="/translator" class="primary-button">
+                Explore the platform →
+            </a>
+
+        </div>
+
+
+        <div class="about-visual">
+
+            <div class="about-symbol">अ</div>
+
+            <div class="about-small-symbol">అ</div>
+
+            <div class="about-small-symbol second">அ</div>
+
+            <div class="about-message">
+                <h3>Many Languages.</h3>
+                <h3>One Learning Community.</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <a href="/" class="logo footer-logo">
+
+            <span class="logo-icon">അ</span>
+
+            <span>
+                Bhasha<span class="logo-highlight">Bridge</span>
+            </span>
+
+        </a>
+
+        <p>
+            Breaking language barriers through education.
+        </p>
+
+        <p class="copyright">
+            © 2026 BhashaBridge. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
+

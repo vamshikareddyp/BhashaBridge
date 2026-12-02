@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Language Translator | BhashaBridge</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body class="translator-page">
+
+    <!-- Navigation -->
+    <nav class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">അ</span>
+            <span>Bhasha<span class="logo-highlight">Bridge</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/#features">Features</a>
+            <a href="/translator" class="active">Translator</a>
+            <a href="/#about">About</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+
+        <a href="/" class="nav-button">Back to Home ↗</a>
+
+    </nav>
+
+
+    <!-- Translator Heading -->
+    <main class="translator-container">
+
+        <div class="translator-heading">
+
+            <span class="section-tag">
+                BHASHABRIDGE LANGUAGE TOOLS
+            </span>
+
+            <h1>Break Language <span>Barriers.</span></h1>
+
+            <p>
+                Translate your words and sentences into the
+                language you understand best.
+            </p>
+
+        </div>
+
+
+        <!-- Translator Box -->
+        <section class="translator-box">
+
+            <div class="translator-language-row">
+
+                <div class="language-field">
+                    <label for="sourceLanguage">Translate from</label>
+
+                    <select id="sourceLanguage">
+                        <option value="English">English</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Urdu">Urdu</option>
+                    </select>
+                </div>
+
+
+                <button class="swap-button"
+                        id="swapLanguages"
+                        type="button"
+                        title="Swap languages">
+                    ⇄
+                </button>
+
+
+                <div class="language-field">
+                    <label for="targetLanguage">Translate to</label>
+
+                    <select id="targetLanguage">
+                        <option value="Telugu">Telugu</option>
+                        <option value="English">English</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Kannada">Kannada</option>
+                        <option value="Malayalam">Malayalam</option>
+                        <option value="Bengali">Bengali</option>
+                        <option value="Marathi">Marathi</option>
+                        <option value="Urdu">Urdu</option>
+                    </select>
+                </div>
+
+            </div>
+
+
+            <!-- Input and Output -->
+            <div class="translation-panels">
+
+                <div class="translation-panel">
+
+                    <div class="panel-heading">
+                        <span>Your text</span>
+                        <span class="panel-language"
+                              id="sourceLabel">English</span>
+                    </div>
+
+                    <textarea
+                        id="inputText"
+                        maxlength="3000"
+                        placeholder="Enter the text you want to translate..."></textarea>
+
+                    <div class="panel-bottom">
+                        <span id="characterCount">0 / 3000</span>
+
+                        <button id="clearText" type="button">
+                            Clear text
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <div class="translation-panel output-panel">
+
+                    <div class="panel-heading">
+                        <span>Translation</span>
+                        <span class="panel-language"
+                              id="targetLabel">Telugu</span>
+                    </div>
+
+                    <div id="translatedText"
+                         class="translation-output"
+                         aria-live="polite">
+                        Your translated text will appear here...
+                    </div>
+
+                    <div class="panel-bottom">
+                        <span id="translationStatus">
+                            Ready to translate
+                        </span>
+
+                        <button id="copyTranslation"
+                                type="button">
+                            Copy result
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Translate Button -->
+            <div class="translate-action">
+
+                <p id="translationMessage" aria-live="polite">
+                    Select your languages and enter your text.
+                </p>
+
+                <button id="translateButton"
+                        class="translate-button"
+                        type="button">
+
+                    ✨ Translate with AI
+
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- Information -->
+        <div class="translator-info">
+
+            <div class="info-icon">💡</div>
+
+            <div>
+                <h3>Learning through your language</h3>
+
+                <p>
+                    BhashaBridge uses AI to help students understand
+                    educational content across different languages.
+                </p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <a href="/" class="logo footer-logo">
+            <span class="logo-icon">അ</span>
+            <span>Bhasha<span class="logo-highlight">Bridge</span></span>
+        </a>
+
+        <p>Breaking language barriers through education.</p>
+
+        <p class="copyright">
+            © 2026 BhashaBridge. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

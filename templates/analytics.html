@@ -1,0 +1,349 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analytics Dashboard | BhashaBridge</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <div class="logo">BhashaBridge</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/translator">Translator</a>
+            <a href="/learning-assistant">AI Learning</a>
+            <a href="/practice">Practice</a>
+            <a href="/progress">Progress</a>
+            <a href="/analytics">Analytics</a>
+        </div>
+    </nav>
+
+
+    <main class="analytics-page">
+
+        <!-- PAGE HEADING -->
+        <section class="analytics-heading">
+            <p class="analytics-tag">LEARNING INSIGHTS</p>
+
+            <h1>Analytics Dashboard</h1>
+
+            <p>
+                Understand your learning performance and discover
+                where you can improve.
+            </p>
+        </section>
+
+
+        <!-- SUMMARY CARDS -->
+        <section class="analytics-summary">
+
+            <div class="analytics-card">
+                <span>Total Quiz Attempts</span>
+                <h2>{{ analytics.quiz_count }}</h2>
+                <p>Completed quizzes</p>
+            </div>
+
+            <div class="analytics-card">
+                <span>Vocabulary Attempts</span>
+                <h2>{{ analytics.total_word_attempts }}</h2>
+                <p>Total words answered</p>
+            </div>
+
+            <div class="analytics-card">
+                <span>Correct Answers</span>
+                <h2>{{ analytics.correct_attempts }}</h2>
+                <p>Vocabulary answers correct</p>
+            </div>
+
+            <div class="analytics-card">
+                <span>Vocabulary Accuracy</span>
+                <h2>{{ analytics.word_accuracy }}%</h2>
+                <p>Overall correct answer rate</p>
+            </div>
+
+        </section>
+
+
+        <!-- QUIZ PERFORMANCE -->
+        <section class="analytics-panel">
+
+            <div class="analytics-panel-heading">
+                <h2>Quiz Performance</h2>
+                <p>Your 10 most recent quiz attempts</p>
+            </div>
+
+            {% if analytics.recent_quizzes %}
+
+                <div class="quiz-chart">
+
+                    {% for quiz in analytics.recent_quizzes %}
+
+                        <div class="quiz-chart-row">
+
+                            <div class="quiz-chart-label">
+                                <span>Attempt {{ loop.index }}</span>
+
+                                <strong>{{ quiz.percentage }}%</strong>
+                            </div>
+
+                            <div class="analytics-track">
+
+                                <div
+                                    class="analytics-fill quiz-fill"
+                                    data-width="{{ quiz.percentage }}"
+                                ></div>
+
+                            </div>
+
+                            <small>
+                                {{ quiz.score }} out of {{ quiz.total_questions }}
+                                | {{ quiz.attempted_at }}
+                            </small>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <p class="analytics-empty">
+                    No quiz data available yet.
+                    Complete a quiz in the Practice page.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- VOCABULARY PERFORMANCE -->
+        <section class="analytics-panel">
+
+            <div class="analytics-panel-heading">
+                <h2>Vocabulary Performance</h2>
+
+                <p>
+                    Correct and incorrect Telugu word practice answers
+                </p>
+            </div>
+
+            {% if analytics.total_word_attempts > 0 %}
+
+                <div class="vocabulary-chart">
+
+                    <div class="vocabulary-chart-label">
+                        <span>Correct answers</span>
+
+                        <strong>
+                            {{ analytics.correct_attempts }}
+                        </strong>
+                    </div>
+
+                    <div class="analytics-track">
+
+                        <div
+                            class="analytics-fill correct-fill"
+                            data-width="{{ analytics.word_accuracy }}"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="vocabulary-chart-label">
+                        <span>Incorrect answers</span>
+
+                        <strong>
+                            {{ analytics.incorrect_attempts }}
+                        </strong>
+                    </div>
+
+                    <div class="analytics-track">
+
+                        <div
+                            class="analytics-fill incorrect-fill"
+                            data-width="{{ 100 - analytics.word_accuracy }}"
+                        ></div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-accuracy">
+
+                    <h3>{{ analytics.word_accuracy }}%</h3>
+
+                    <p>Overall vocabulary accuracy</p>
+
+                </div>
+
+            {% else %}
+
+                <p class="analytics-empty">
+                    No vocabulary data available yet.
+                    Try Telugu Word Practice.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- DIFFICULT WORDS -->
+        <section class="analytics-panel">
+
+            <div class="analytics-panel-heading">
+                <h2>Words to Practise More</h2>
+
+                <p>
+                    Words with incorrect answers in your practice history
+                </p>
+            </div>
+
+
+            {% if analytics.difficult_words %}
+
+                <div class="analytics-table-wrapper">
+
+                    <table class="analytics-table">
+
+                        <thead>
+                            <tr>
+                                <th>Telugu Word</th>
+                                <th>Total Attempts</th>
+                                <th>Incorrect Attempts</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for word in analytics.difficult_words %}
+
+                                <tr>
+                                    <td>{{ word.telugu_word }}</td>
+
+                                    <td>{{ word.total_attempts }}</td>
+
+                                    <td>{{ word.incorrect_attempts }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="analytics-empty">
+                    No difficult words found yet.
+                    Keep practising to build your vocabulary!
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- DAILY LEARNING ACTIVITY -->
+        <section class="analytics-panel">
+
+            <div class="analytics-panel-heading">
+                <h2>Daily Learning Activity</h2>
+
+                <p>
+                    Your recorded learning activity by date
+                </p>
+            </div>
+
+
+            {% if analytics.daily_activity %}
+
+                <div class="analytics-table-wrapper">
+
+                    <table class="analytics-table">
+
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Quiz Attempts</th>
+                                <th>Word Attempts</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for day in analytics.daily_activity %}
+
+                                <tr>
+                                    <td>{{ day.activity_date }}</td>
+
+                                    <td>{{ day.quiz_count }}</td>
+
+                                    <td>{{ day.word_count }}</td>
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <p class="analytics-empty">
+                    No learning activity has been recorded yet.
+                </p>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ACTION BUTTON -->
+        <a href="/practice" class="analytics-action">
+            Continue Practising →
+        </a>
+
+    </main>
+
+
+    <!-- SET ANALYTICS BAR WIDTHS -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const bars = document.querySelectorAll("[data-width]");
+
+            bars.forEach(function (bar) {
+
+                let percentage = Number(bar.dataset.width);
+
+                if (!Number.isFinite(percentage)) {
+                    percentage = 0;
+                }
+
+                percentage = Math.min(100, Math.max(0, percentage));
+
+                bar.style.width = percentage + "%";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
